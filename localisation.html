@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déterminer ma position</title>
+</head>
+<body>
+
+<h3>Position de l'utilisateur</h3>
+
+<p id="position">Chargement...</p>
+
+<script>
+    // Vérifier si le navigateur supporte la géolocalisation
+    if (navigator.geolocation) {
+        // Appel de la fonction pour récupérer la position
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else {
+        // Message si la géolocalisation n'est pas supportée
+        document.getElementById("position").innerHTML = "Géolocalisation non supportée.";
+    }
+
+    // Affichage des coordonnées si la géolocalisation réussit
+    function showPosition(position) {
+        var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+        document.getElementById("position").innerHTML =
+            "Latitude: " + lat + "<br>Longitude: " + lon;
+    }
+
+    // Gestion des erreurs
+    function showError(error) {
+        switch(error.code) {
+            case error.PERMISSION_DENIED:
+                document.getElementById("position").innerHTML = "Permission refusée.";
+                break;
+            case error.POSITION_UNAVAILABLE:
+                document.getElementById("position").innerHTML = "Position indisponible.";
+                break;
+            case error.TIMEOUT:
+                document.getElementById("position").innerHTML = "Le délai de demande est expiré.";
+                break;
+            default:
+                document.getElementById("position").innerHTML = "Erreur inconnue.";
+                break;
+        }
+    }
+</script>
+
+</body>
+</html>
